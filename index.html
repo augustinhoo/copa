@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copa do Mundo 2026 - Tabela Oficial</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pitch-bg: #050b14;
+    --pitch-mid: rgba(17, 34, 64, 0.6);
+    --pitch-light: rgba(26, 51, 86, 0.8);
+    --gold: #d4af37;
+    --gold-light: #f3e5ab;
+    --gold-glow: rgba(212, 175, 55, 0.2);
+    --white: #f8f9fa;
+    --muted: #8892b0;
+    --radius: 16px;
+    --border-glass: rgba(255, 255, 255, 0.08);
+  }
+
+  body {
+    background-color: var(--pitch-bg);
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(26, 51, 86, 0.4) 0%, transparent 50%),
+      radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER MAIS COMPACTO ── */
+  header {
+    text-align: center;
+    padding: 40px 20px 24px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-glass), transparent);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    letter-spacing: 0.08em;
+    color: var(--gold-light);
+    line-height: 1;
+    text-shadow: 0 0 40px var(--gold-glow);
+    margin-bottom: 6px;
+  }
+  
+  h1 span { color: var(--white); }
+
+  .subtitle {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .hosts {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .host-badge {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(10px);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  
+  .host-badge:hover {
+    transform: translateY(-2px);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+
+  /* ── SEARCH COM ÍCONE AJUSTADO ── */
+  .search-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 24px 20px 32px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .search-container {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+  }
+
+  .search-container svg {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    fill: var(--muted);
+    pointer-events: none;
+    transition: fill 0.3s;
+  }
+
+  input[type="search"] {
+    width: 100%;
+    background: rgba(10, 22, 40, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    border-radius: 999px;
+    padding: 14px 20px 14px 50px;
+    color: var(--white);
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+
+  input[type="search"]::placeholder { color: var(--muted); }
+  
+  input[type="search"]:focus { 
+    border-color: var(--gold);
+    box-shadow: 0 0 20px var(--gold-glow);
+  }
+  
+  input[type="search"]:focus + svg { fill: var(--gold); }
+
+  /* ── GROUPS GRID ── */
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .group-card {
+    background: var(--pitch-mid);
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(16px);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+    animation: fadeUp 0.6s ease-out backwards;
+  }
+  
+  .group-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(212, 175, 55, 0.2);
+  }
+
+  .group-header {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-glass);
+  }
+
+  .group-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+
+  .group-count {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .countries { list-style: none; padding: 8px 0; }
+
+  .country-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    transition: background 0.2s, padding-left 0.2s;
+    cursor: pointer;
+  }
+  
+  .country-item:last-child { border-bottom: none; }
+  .country-item:hover { background: rgba(255,255,255,0.05); padding-left: 24px; }
+  .country-item.hidden { display: none; }
+
+  .flag-wrap {
+    width: 42px;
+    height: 28px;
+    border-radius: 4px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .flag-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+  .country-name { font-size: 0.95rem; font-weight: 500; flex: 1; }
+
+  .country-note {
+    font-size: 0.7rem;
+    color: var(--gold-light);
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 6px;
+    padding: 3px 8px;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  /* ── MODAL PREMIUM ── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(2, 6, 14, 0.8); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal-box {
+    background: linear-gradient(145deg, rgba(17, 34, 64, 0.9), rgba(10, 22, 40, 0.95));
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 24px; width: min(700px, 90vw); padding: 48px; text-align: center;
+    transform: scale(0.9) translateY(20px); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative; box-shadow: 0 40px 100px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+  .modal-overlay.open .modal-box { transform: scale(1) translateY(0); }
+
+  .modal-close {
+    position: absolute; top: 24px; right: 24px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%; width: 40px; height: 40px; color: var(--white); font-size: 1.2rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  }
+  .modal-close:hover { background: rgba(212, 175, 55, 0.2); border-color: var(--gold); color: var(--gold); transform: rotate(90deg); }
+
+  .modal-flag {
+    width: 100%; max-width: 400px; height: auto; border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.1); display: block; margin: 0 auto 32px;
+  }
+
+  .modal-country {
+    font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; letter-spacing: 0.08em;
+    color: var(--gold-light); text-shadow: 0 4px 20px rgba(212, 175, 55, 0.3); line-height: 1;
+  }
+
+  .modal-group { font-size: 1rem; color: var(--muted); margin-top: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
+
+  .modal-badge {
+    display: inline-block; margin-top: 20px; font-size: 0.85rem; color: var(--pitch-bg);
+    background: var(--gold); border-radius: 8px; padding: 6px 16px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+
+  /* ── FOOTER ── */
+  footer { text-align: center; padding: 30px 20px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border-glass); margin-top: 20px; }
+
+  /* ── KEYFRAMES ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  .group-card:nth-child(1) { animation-delay: 0.05s; } .group-card:nth-child(2) { animation-delay: 0.10s; } .group-card:nth-child(3) { animation-delay: 0.15s; }
+  .group-card:nth-child(4) { animation-delay: 0.20s; } .group-card:nth-child(5) { animation-delay: 0.25s; } .group-card:nth-child(6) { animation-delay: 0.30s; }
+  .group-card:nth-child(7) { animation-delay: 0.35s; } .group-card:nth-child(8) { animation-delay: 0.40s; } .group-card:nth-child(9) { animation-delay: 0.45s; }
+  .group-card:nth-child(10) { animation-delay: 0.50s; } .group-card:nth-child(11) { animation-delay: 0.55s; } .group-card:nth-child(12) { animation-delay: 0.60s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 600px) { main { grid-template-columns: 1fr; } h1 { font-size: 2.2rem; } }
+
+header{background:
+linear-gradient(rgba(5,11,20,.82),rgba(5,11,20,.95)),
+url('https://images.unsplash.com/photo-1547347298-4074fc3086f0?q=80&w=1600&auto=format&fit=crop') center/cover;}
+
+
+.group-card{position:relative}
+.group-card::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(255,255,255,.05),transparent);transform:translateX(-100%);transition:.8s;pointer-events:none}
+.group-card:hover::before{transform:translateX(100%)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hero-content">
+    <h1><span>Copa do Mundo</span> 2026</h1>
+    <p class="subtitle">48 seleções • 12 grupos • Fase de Grupos</p>
+    <div class="hosts">
+      <span class="host-badge">🇺🇸 Estados Unidos</span>
+      <span class="host-badge">🇲🇽 México</span>
+      <span class="host-badge">🇨🇦 Canadá</span>
+    </div></div>
+  </div>
+</header>
+
+<div class="search-wrap">
+  <div class="search-container">
+    <input type="search" id="busca" placeholder="Buscar seleção..." oninput="filtrar(this.value)">
+    <svg viewBox="0 0 24 24">
+      <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+    </svg>
+  </div>
+</div>
+
+<main id="grid"></main>
+
+<footer>Dados e chaves oficiais da FIFA — Copa do Mundo 2026</footer>
+
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="fecharModal()" aria-label="Fechar">✕</button>
+    <img class="modal-flag" id="modal-img" src="" alt="">
+    <div class="modal-country" id="modal-nome"></div>
+    <div class="modal-group" id="modal-grupo"></div>
+    <div id="modal-nota"></div>
+  </div>
+</div>
+
+<script>
+const iso = {
+  "México": "mx", "África do Sul": "za", "Coreia do Sul": "kr", "República Tcheca": "cz",
+  "Canadá": "ca", "Catar": "qa", "Suíça": "ch", "Itália": "it",
+  "Brasil": "br", "Marrocos": "ma", "Haiti": "ht", "Escócia": "gb-sct",
+  "Estados Unidos": "us", "Paraguai": "py", "Austrália": "au", "Turquia": "tr",
+  "Alemanha": "de", "Curaçao": "cw", "Costa do Marfim": "ci", "Equador": "ec",
+  "Holanda": "nl", "Japão": "jp", "Tunísia": "tn", "Ucrânia": "ua",
+  "Bélgica": "be", "Egito": "eg", "Irã": "ir", "Nova Zelândia": "nz",
+  "Espanha": "es", "Cabo Verde": "cv", "Arábia Saudita": "sa", "Uruguai": "uy",
+  "França": "fr", "Senegal": "sn", "Noruega": "no", "Iraque": "iq",
+  "Argentina": "ar", "Argélia": "dz", "Áustria": "at", "Jordânia": "jo",
+  "Portugal": "pt", "Uzbequistão": "uz", "Colômbia": "co", "RD Congo": "cd",
+  "Inglaterra": "gb-eng", "Croácia": "hr", "Gana": "gh", "Panamá": "pa",
+  "Suécia": "se", "Polônia": "pl", "Albânia": "al", "Bósnia": "ba",
+};
+
+const notas = {
+  "Curaçao": "Estreante", "Cabo Verde": "Estreante",
+  "Uzbequistão": "Estreante", "Jordânia": "Estreante",
+  "Haiti": "Retorno", "Iraque": "Repescagem",
+  "RD Congo": "Repescagem",
+};
+
+const grupos = [
+  { grupo: "A", paises: ["México", "África do Sul", "Coreia do Sul", "República Tcheca"] },
+  { grupo: "B", paises: ["Canadá", "Catar", "Suíça", "Bósnia"] },
+  { grupo: "C", paises: ["Brasil", "Marrocos", "Haiti", "Escócia"] },
+  { grupo: "D", paises: ["Estados Unidos", "Paraguai", "Austrália", "Turquia"] },
+  { grupo: "E", paises: ["Alemanha", "Curaçao", "Costa do Marfim", "Equador"] },
+  { grupo: "F", paises: ["Holanda", "Japão", "Tunísia", "Suécia"] },
+  { grupo: "G", paises: ["Bélgica", "Egito", "Irã", "Nova Zelândia"] },
+  { grupo: "H", paises: ["Espanha", "Cabo Verde", "Arábia Saudita", "Uruguai"] },
+  { grupo: "I", paises: ["França", "Senegal", "Noruega", "Iraque"] },
+  { grupo: "J", paises: ["Argentina", "Argélia", "Áustria", "Jordânia"] },
+  { grupo: "K", paises: ["Portugal", "Uzbequistão", "Colômbia", "RD Congo"] },
+  { grupo: "L", paises: ["Inglaterra", "Croácia", "Gana", "Panamá"] },
+];
+
+function flagUrl(country) {
+  const code = iso[country];
+  if (!code) return '';
+  return `https://flagcdn.com/w160/${code}.png`; 
+}
+
+function renderGrupos(filtro = '') {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  const term = filtro.toLowerCase().trim();
+
+  grupos.forEach(({ grupo, paises }) => {
+    const matched = paises.filter(p => !term || p.toLowerCase().includes(term));
+    if (term && matched.length === 0) return;
+
+    const card = document.createElement('div');
+    card.className = 'group-card';
+
+    const header = document.createElement('div');
+    header.className = 'group-header';
+    header.innerHTML = `
+      <span class="group-label">Grupo ${grupo}</span>
+      <span class="group-count">4 seleções</span>
+    `;
+
+    const ul = document.createElement('ul');
+    ul.className = 'countries';
+
+    paises.forEach(pais => {
+      const hidden = term && !pais.toLowerCase().includes(term);
+      const li = document.createElement('li');
+      li.className = 'country-item' + (hidden ? ' hidden' : '');
+      li.onclick = () => abrirModal(pais, grupo);
+
+      const nota = notas[pais] ? `<span class="country-note">${notas[pais]}</span>` : '';
+      const url = flagUrl(pais);
+      li.innerHTML = `
+        <div class="flag-wrap">
+          ${url ? `<img src="${url}" alt="${pais}" loading="lazy" onerror="this.style.display='none'">` : ''}
+        </div>
+        <span class="country-name">${pais}</span>
+        ${nota}
+      `;
+      ul.appendChild(li);
+    });
+
+    card.appendChild(header);
+    card.appendChild(ul);
+    grid.appendChild(card);
+  });
+}
+
+function filtrar(v) { renderGrupos(v); }
+
+// ── MODAL ──
+function abrirModal(pais, grupoLabel) {
+  const code = iso[pais];
+  const url = code ? `https://flagcdn.com/w640/${code}.png` : '';
+  document.getElementById('modal-img').src = url;
+  document.getElementById('modal-img').alt = pais;
+  document.getElementById('modal-nome').textContent = pais;
+  document.getElementById('modal-grupo').textContent = `Grupo ${grupoLabel}`;
+  const nota = notas[pais];
+  const notaEl = document.getElementById('modal-nota');
+  notaEl.innerHTML = nota ? `<span class="modal-badge">${nota}</span>` : '';
+  
+  const modal = document.getElementById('modal');
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function fecharModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) fecharModal();
+});
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharModal(); });
+
+renderGrupos();
+</script>
+</body>
+</html>
